@@ -85,6 +85,7 @@ module.exports = class mainDevice extends Device {
       return this.cronTimePattern.test(cronTime);
     }
   }
+
   /**
    * @description Set the cronTime pattern, override this in the device driver
    */
@@ -198,12 +199,11 @@ module.exports = class mainDevice extends Device {
       next: String(nextRun)
     };
 
-    const scheduleChanged =
-      previousSchedule.name !== updatedSchedule.name ||
-      previousSchedule.enabled !== updatedSchedule.enabled ||
-      previousSchedule.date !== updatedSchedule.date ||
-      previousSchedule.time !== updatedSchedule.time ||
-      previousSchedule.next !== updatedSchedule.next;
+    const scheduleChanged = previousSchedule.name !== updatedSchedule.name
+      || previousSchedule.enabled !== updatedSchedule.enabled
+      || previousSchedule.date !== updatedSchedule.date
+      || previousSchedule.time !== updatedSchedule.time
+      || previousSchedule.next !== updatedSchedule.next;
 
     if (!scheduleChanged) {
       this.log(`${this.getName()} - restartCronJob - schedule unchanged, skipping device_schedule_updated trigger`);

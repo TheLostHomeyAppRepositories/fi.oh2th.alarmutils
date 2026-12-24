@@ -1,8 +1,8 @@
 'use strict';
 
-const mainDevice = require('../main-device');
 // CronTime from https://github.com/kelektiv/node-cron
 const { CronTime } = require('cron');
+const mainDevice = require('../main-device');
 
 module.exports = class CrontabDevice extends mainDevice {
   async onAdded() {

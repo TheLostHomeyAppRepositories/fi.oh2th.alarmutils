@@ -1,14 +1,16 @@
 'use strict';
 
-const mainDevice = require('../main-device');
 // CronTime from https://github.com/kelektiv/node-cron
 const { CronTime } = require('cron');
+const mainDevice = require('../main-device');
 
 module.exports = class SchedulerDevice extends mainDevice {
   async onAdded() {
     this.log(`${this.getName()} - onAdded`);
 
-    const { repeat_monday, repeat_tuesday, repeat_wednesday, repeat_thursday, repeat_friday, repeat_saturday, repeat_sunday } = this.getSettings();
+    const {
+      repeat_monday, repeat_tuesday, repeat_wednesday, repeat_thursday, repeat_friday, repeat_saturday, repeat_sunday
+    } = this.getSettings();
     if (!repeat_monday && !repeat_tuesday && !repeat_wednesday && !repeat_thursday && !repeat_friday && !repeat_saturday && !repeat_sunday) {
       this.schedulerDisable();
     } else {

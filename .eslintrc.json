@@ -33,7 +33,11 @@
         "dot-notation": "off",
         "arrow-body-style": "off",
         "no-useless-escape": "off",
-        "comma-dangle": "off"
+        "comma-dangle": "off",
+        "space-before-function-paren": "off",
+        "operator-linebreak": "off",
+        "object-curly-newline": "off",
+        "mocha/handle-done-callback": "off"
       }
     }
   ]
