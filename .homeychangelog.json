@@ -136,5 +136,8 @@
   },
   "2.4.9": {
     "en": "FIX: Flow card translations and attach cards to crontime driver."
+  },
+  "2.4.10": {
+    "en": "FIX: Updated the cron expression parser for a security fix, and last-day-of-month (L) conditions now also match in December. Needs Homey v12.9.0 or newer."
   }
 }
