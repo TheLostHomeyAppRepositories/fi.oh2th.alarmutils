@@ -139,5 +139,8 @@
   },
   "2.4.10": {
     "en": "FIX: Updated the cron expression parser for a security fix, and last-day-of-month (L) conditions now also match in December. Needs Homey v12.9.0 or newer."
+  },
+  "2.5.0": {
+    "en": "NEW: Flow trigger card - Scheduler state changed, when a scheduler is enabled or disabled."
   }
 }
