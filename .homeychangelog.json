@@ -142,5 +142,8 @@
   },
   "2.5.0": {
     "en": "NEW: Flow trigger card - Scheduler state changed, when a scheduler is enabled or disabled."
+  },
+  "2.5.1": {
+    "en": "FIX: The conditions for next run today, tomorrow, this week and next week now use Homey's timezone, so times around midnight count as the right day."
   }
 }
