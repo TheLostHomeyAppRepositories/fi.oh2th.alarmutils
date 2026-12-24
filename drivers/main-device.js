@@ -4,7 +4,7 @@ const { Device } = require('homey');
 // CronJob from https://github.com/kelektiv/node-cron
 const { CronJob } = require('cron');
 // Cron Parser from https://github.com/harrisiirak/cron-parser
-const cronParser = require('cron-parser');
+const { CronExpressionParser } = require('cron-parser');
 
 const { strToMins, minsToStr, checkCapabilities } = require('../lib/helpers');
 
@@ -74,7 +74,7 @@ module.exports = class mainDevice extends Device {
   testCronTimePattern(cronTime) {
     if (this.cronTimePattern === undefined) {
       try {
-        cronParser.parseExpression(cronTime);
+        CronExpressionParser.parse(cronTime);
         return true;
       } catch (error) {
         this.error(`${this.getName()} - testCronTimePattern - error: ${error}`);

@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "main": "app.js",
   "scripts": {
-    "lint": "eslint --ext .js,.ts --ignore-path .gitignore ."
+    "lint": "eslint --ext .js,.ts --ignore-path .gitignore .",
+    "test": "node --test"
   },
   "devDependencies": {
     "@tsconfig/node12": "^1.0.11",
@@ -14,6 +15,6 @@
   },
   "dependencies": {
     "cron": "^3.1.7",
-    "cron-parser": "^4.9.0"
+    "cron-parser": "^5.11.0"
   }
 }

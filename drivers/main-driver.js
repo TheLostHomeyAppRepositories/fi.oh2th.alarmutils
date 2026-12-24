@@ -2,7 +2,7 @@
 
 const { Driver } = require('homey');
 // Cron Parser from https://github.com/harrisiirak/cron-parser
-const cronParser = require('cron-parser');
+const { CronExpressionParser } = require('cron-parser');
 
 module.exports = class mainDriver extends Driver {
   /**
@@ -25,7 +25,7 @@ module.exports = class mainDriver extends Driver {
       this.log(`testCronTime: ${cronTime}`);
       // Test cronTime with cron-parser if valid or not
       try {
-        cronParser.parseExpression(cronTime);
+        CronExpressionParser.parse(cronTime);
         this.log(`onPair - testCronTime - pass: ${cronTime}`);
         return { success: true, time: cronTime };
       } catch (err) {
