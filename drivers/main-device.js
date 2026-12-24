@@ -14,6 +14,7 @@ module.exports = class mainDevice extends Device {
 
     this.setCronTimePattern(this);
     checkCapabilities(this);
+    this.enabledState = this.getCapabilityValue('is_enabled') === true;
     await this.initCapabilityListeners();
 
     const settings = this.getSettings();
@@ -217,15 +218,31 @@ module.exports = class mainDevice extends Device {
   }
 
   /**
+   * @description Set the is_enabled capability and trigger device_state_changed when the state changed
+   *
+   * @param {Boolean} enabled The new state
+   */
+  async setEnabledState(enabled) {
+    await this.setCapabilityValue('is_enabled', enabled);
+    if (this.enabledState === enabled) return;
+
+    this.enabledState = enabled;
+    this.homey.flow
+      .getDeviceTriggerCard('device_state_changed')
+      .trigger(this, { name: this.getName(), enabled })
+      .catch(this.error);
+  }
+
+  /**
    * @description Enable cronjob
    */
   async schedulerEnable() {
     this.log(`${this.getName()} - schedulerEnable`);
     try {
       this.cronJob.start();
-      await this.setCapabilityValue('is_enabled', true);
+      await this.setEnabledState(true);
     } catch (error) {
-      await this.setCapabilityValue('is_enabled', false);
+      await this.setEnabledState(false);
       this.error(`${this.getName()} - schedulerEnable - error: ${error}`);
     }
     this.updateScheduleCapabilityValues();
@@ -239,7 +256,7 @@ module.exports = class mainDevice extends Device {
       this.log(`${this.getName()} - schedulerDisable`);
       this.cronJob.stop();
     }
-    await this.setCapabilityValue('is_enabled', false);
+    await this.setEnabledState(false);
     this.updateScheduleCapabilityValues();
   }
 
