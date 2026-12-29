@@ -145,5 +145,8 @@
   },
   "2.5.1": {
     "en": "FIX: The conditions for next run today, tomorrow, this week and next week now use Homey's timezone, so times around midnight count as the right day."
+  },
+  "2.6.0": {
+    "en": "NEW: Simpler Schedule ahead of time card, where you pick the weekdays from one list. Existing flows keep working."
   }
 }
